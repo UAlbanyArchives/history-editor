@@ -58,12 +58,15 @@ RUN sed -i -e 's|deb.debian.org/debian-security|archive.debian.org/debian-securi
     echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive
 
 # Install dependencies
-RUN apt-get update -qq && apt-get install -y build-essential apt-utils git cron curl nodejs sqlite3
-# The regular apt install yarn isn't as up to date as we need
-RUN curl -fsSL https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add - && \
-    echo "deb https://dl.yarnpkg.com/debian/ stable main" | tee /etc/apt/sources.list.d/yarn.list && \
-    apt-get update && \
-    apt-get install -y yarn
+RUN apt-get update -qq && apt-get install -y \
+    build-essential \
+    apt-utils \
+    git \
+    cron \
+    curl \
+    sqlite3 \
+    ca-certificates \
+    && update-ca-certificates
 
 # Copy application code from the builder stage and install gems
 COPY --from=builder /app /app
