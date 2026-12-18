@@ -69,12 +69,14 @@ class EventsController < ApplicationController
   # PATCH/PUT /events/1.json
   def update
     strip_params
+
+    @event.assign_attributes(event_params)
     get_file
-    
+
     @event.updated_by = current_user.id
-    
+
     respond_to do |format|
-      if @event.update(event_params)
+      if @event.save
         format.html { redirect_to @event, notice: 'Event was successfully updated.' }
         format.json { render :show, status: :ok, location: @event }
       else
@@ -114,7 +116,7 @@ class EventsController < ApplicationController
         end
       end
       if file
-        params[:event][:file] = file
+        @event.file = file
       end
     end
 
