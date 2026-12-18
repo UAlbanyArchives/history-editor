@@ -11,7 +11,7 @@ Rails.application.configure do
   # Do not eager load code on boot.
   config.eager_load = false
 
-  config.hosts << "lib-espy-ws-d101.its.albany.edu"
+  config.hosts << "process.archives.albany.edu"
 
   # Show full error reports.
   config.consider_all_requests_local = true
